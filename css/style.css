@@ -1,0 +1,380 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400..900&display=swap');
+*{margin: 0; padding: 0;}
+ul, li{list-style: none;}
+a{text-decoration: none;}
+body{
+  font: 17px/1.4 "Orbitron";
+  letter-spacing: 1px;
+  color: #ddd;
+  background-color: #000;
+}
+.wrap{
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  perspective: 1300px; /*원근감(깊이) 설정*/
+}
+.wrap > video{
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.5;
+}
+
+.wrap #circle{
+  width: 600px;
+  height: 800px;
+  position: absolute;
+  top: 50%; left: 50%;
+  margin-top: -400px;
+  margin-left: -300px;
+  transform-style: preserve-3d; /*article요소를 3d공간 안에 배치하기 위해 preserve-3d속성을 적용*/
+  animation: ani linear 40s infinite;
+}
+/*애니메이션*/
+@keyframes ani{
+  100%{transform: rotateY(360deg);}
+}
+/*section에 마우스를 올리면 애니메이션을 멈춤*/
+.wrap #circle:hover{
+  animation-play-state: paused;
+}
+
+/*공통속성*/
+.wrap #circle article{
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden; /*뒷면이 안 보이도록 설정*/
+}
+.wrap #circle article h1{
+  position: absolute;
+  left: 0; top: 0;
+  font-size: 30px;
+  opacity: 0;
+  transition: .5s;
+}
+/*hover효과*/
+.wrap #circle article:hover h1{
+  top: -60px;
+  opacity: 1;
+}
+.wrap #circle article .inner{
+  width: 100%; height: 100%;
+}
+.wrap #circle article .inner > div{
+  width: 100%; height: 100%;
+  border: 1px solid rgba(255,255,255,0.5);
+  box-sizing: border-box;
+  background-color: rgba(255,255,255,0.06);
+  padding: 50px;
+  position: relative;
+  opacity: 0.7;
+  overflow: hidden;
+  cursor: pointer;
+  transition: .5s;
+}
+/*hover효과*/
+.wrap #circle article .inner > div:hover{
+  background: rgba(255,255,255,0.15);
+  transform: scale(1.03);
+  opacity: 1;
+}
+.wrap #circle article .inner > div h2{
+  transition: .5s;
+}
+.wrap #circle article .inner > div i{
+  transition: .5s;
+}
+/*hover효과*/
+.wrap #circle article .inner > div h2:hover{
+  color: lightcyan;
+  text-shadow: 0 0 10px aqua;
+}
+.wrap #circle article .inner > div i:hover{
+  color: lightcyan;
+  text-shadow: 0 0 10px aqua;
+  transform: scale(1.2);
+}
+/*===========*/
+
+/*face1*/
+.wrap #circle .face1 .inner{
+  display: flex;
+  flex-wrap: wrap; /*줄바꿈 허용*/
+  justify-content: space-between; /*주축*/
+  align-content: space-between; /*교차축(2줄 이상일 때 사용)*/
+}
+.wrap #circle .face1 .inner > div{
+  width: 290px;
+  height: 254px;
+  text-align: center;
+}
+
+.wrap #circle .face1 .inner > div i{
+  font-size: 100px;
+  opacity: 0.7;
+}
+.wrap #circle .face1 .inner > div h2{
+  margin-top: 20px;
+  letter-spacing: 2px;
+}
+/*===============================================*/
+/*face2*/
+.wrap #circle .face2 .inner > div img{
+  width: 100%;
+  margin: 30px 0 40px;
+}
+.wrap #circle .face2 .inner > div h3{
+  color: #fff;
+  margin-bottom: 20px;
+}
+.wrap #circle .face2 .inner > div p{
+  font: 18px/1.3 Arial;
+  color: #ccc;
+}
+
+/*face3*/
+.wrap #circle .face3 .inner > div{
+  height: 253px;
+  margin-bottom: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.wrap #circle .face3 .inner > div .pic{
+  width: 120px; height: 120px;
+  background-repeat: no-repeat;
+  background-position: center top;
+  background-size: cover;
+  overflow: hidden;
+  border-radius: 50%;
+  border: 1px solid #fff;
+}
+.wrap #circle .face3 .inner > div:nth-child(1) .pic{
+  background-image: url(../img/member1.jpg);
+}
+.wrap #circle .face3 .inner > div:nth-child(2) .pic{
+  background-image: url(../img/member2.jpg);
+}
+.wrap #circle .face3 .inner > div:nth-child(3) .pic{
+  background-image: url(../img/member3.jpg);
+}
+
+.wrap #circle .face3 .inner > div .content{
+  width: 340px;
+}
+.wrap #circle .face3 .inner > div .content h2{
+  color: #fff;
+}
+.wrap #circle .face3 .inner > div .content p{
+  font: 18px/1.3 Arial;
+  margin-top: 20px;
+}
+.wrap #circle .face3 .inner > div .content span{
+  font-size: 12px;
+  color: aqua;
+  float: right;
+  margin-top: 10px;
+}
+
+/*face4*/
+.wrap #circle .face4 .inner div:nth-child(1){
+  height: 600px;
+  margin-bottom: 20px;
+}
+.wrap #circle .face4 .inner div:nth-child(1) video{
+  width: 100%;
+  border: 1px solid #fff;
+  margin-bottom: 30px;
+}
+.wrap #circle .face4 .inner > div h2{
+  margin-bottom: 20px;
+}
+.wrap #circle .face4 .inner > div p{
+  font: 16px/1.3 Arial;
+}
+
+.wrap #circle .face4 .inner > div:nth-child(2){
+  height: 180px;
+}
+.wrap #circle .face4 .inner > div:nth-child(2) .txt{
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.wrap #circle .face4 .inner > div:nth-child(2) .txt em{
+  font-size: 12px;
+  color: #ccc;
+}
+/*face5*/
+.wrap #circle .face5 .inner div img{
+  margin-bottom: 40px;
+}
+.wrap #circle .face5 .inner div .pic{
+  width: 100%;
+  height: 250px;
+  border: 1px solid #bbb;
+  background: rgba(0,0,0,0.3) url(../img/robot.png) center/cover;
+  margin-bottom: 50px;
+}
+.wrap #circle .face5 .inner div .reflection{
+  position: absolute;
+  right: 0;
+  top: 100%;
+  transition: .5s;
+}
+.wrap #circle .face5:hover .inner div .reflection{
+  top: -40%;
+}
+/*face6*/
+.wrap #circle .face6 .inner > div{
+  height: 185px;
+  padding: 50px 10px;
+  margin-bottom: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.wrap #circle .face6 .inner > div .icon{
+  width: 22%;
+  height: 100%;
+  border-right: 1px solid #bbb;
+  font-size: 50px;
+  color: #fff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.wrap #circle .face6 .inner > div .content{
+  width: 78%;
+  height: 100%;
+  padding-left: 40px;
+}
+.wrap #circle .face6 .inner > div .content p{
+  font: 18px/1 Arial;
+  color: #999;
+  margin-top: 5px;
+}
+/*face7*/
+.wrap #circle .face7 .inner > div{
+  border: 1px solid #aaa;
+}
+.wrap #circle .face7 .inner > div video{
+  position: absolute;
+  width: auto;
+  height: 100%;
+  top: 0;
+  left: 50%; transform: translateX(-50%);
+  opacity: 0.9;
+}
+.wrap #circle .face7 .inner > div h2{
+  position: absolute;
+  top: 140px;
+  left: 50px;
+  font-size: 40px;
+  color: #fff;
+  line-height: 1.1;
+  text-shadow: 2px 2px 5px #555;
+  z-index: 2;
+}
+.wrap #circle .face7 .inner > div img:nth-of-type(1){
+  position: absolute;
+  bottom: 0;
+  right: 0;
+}
+.wrap #circle .face7 .inner > div img:nth-of-type(2){
+  position: absolute;
+  bottom: 80px;
+  right: -18px;
+  width: 90%;
+}
+/*face8*/
+.wrap #circle .face8 .inner > div:nth-child(1){
+  height: 400px;
+  margin-bottom: 20px;
+}
+.wrap #circle .face8 .inner > div:nth-child(1) i{
+  color: #fff;
+  font-size: 200px;
+  position: absolute;
+  bottom: 60px;
+  left: 40px;
+  opacity: 0.9;
+}
+.wrap #circle .face8 .inner > div:nth-child(1) span{
+  font-size: 120px;
+  font-weight: bold;
+  position: absolute;
+  bottom: 60px;
+  right: 50px;
+}
+.wrap #circle .face8 .inner > div:nth-child(1) span em{
+  font: normal 60px/1 Arial;
+  position: absolute;
+  top: -10px;
+  right: -20px;
+}
+/*.inner의 자식요소중 첫번째 div를 제외한 모든 div를 선택*/
+.wrap #circle .face8 .inner > div:not(:nth-child(1)){
+  width: 290px;
+  height: 380px;
+  float: left;
+  text-align: center;
+}
+.wrap #circle .face8 .inner > div:nth-child(2){
+  margin-right: 20px;
+}
+.wrap #circle .face8 .inner > div:not(:nth-child(1)) i{
+  font-size: 120px;
+  color: #fff;
+  opacity: 0.8;
+}
+.wrap #circle .face8 .inner > div:not(:nth-child(1)) h3{
+  margin: 30px 0 14px;
+  font-size: 20px;
+  line-height: 1;
+}
+.wrap #circle .face8 .inner > div:not(:nth-child(1)) p{
+  font: 16px/1 Arial;
+  color: #ccc;
+}
+.wrap #circle .face8 .inner > div:not(:nth-child(1)) h4{
+  font-size: 40px;
+  margin-top: 20px;
+  letter-spacing: 3px;
+  position: relative;
+}
+.wrap #circle .face8 .inner > div:not(:nth-child(1)) h4 b{
+  font: normal 24px/1 Arial;
+  position: absolute;
+}
+
+/*3d 배치*/
+.face1{
+  transform: rotateY(0deg) translateZ(-764px);
+}
+.face2{
+  transform: rotateY(45deg) translateZ(-764px);
+}
+.face3{
+  transform: rotateY(90deg) translateZ(-764px);
+}
+.face4{
+  transform: rotateY(135deg) translateZ(-764px);
+}
+.face5{
+  transform: rotateY(180deg) translateZ(-764px);
+}
+.face6{
+  transform: rotateY(225deg) translateZ(-764px);
+}
+.face7{
+  transform: rotateY(270deg) translateZ(-764px);
+}
+.face8{
+  transform: rotateY(315deg) translateZ(-764px);
+}
+
+/* .face2, .face3, .face4, .face5, .face6, .face7, .face8{opacity: 0;} */
